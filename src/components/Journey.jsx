@@ -4,6 +4,7 @@ import { ArrowRight, X, Calendar, Heart } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import { stories } from '../data/stories';
+import MobileCarousel from './MobileCarousel';
 
 const Journey = () => {
     const [selectedStory, setSelectedStory] = useState(null);
@@ -57,7 +58,51 @@ const Journey = () => {
             {/* Stories Section */}
             <section id="stories" className="py-24 px-6 bg-white/50 backdrop-blur-sm">
                 <div className="max-w-[1600px] mx-auto px-6 md:px-12">
-                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {/* Mobile Carousel */}
+                    <div className="md:hidden">
+                        <MobileCarousel
+                            items={stories}
+                            renderItem={(story) => (
+                                <motion.div
+                                    key={story.id}
+                                    whileTap={{ scale: 0.95 }}
+                                    className="bg-white/80 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl shadow-slate-200/50 border border-slate-100 cursor-pointer group h-full flex flex-col"
+                                    onClick={() => setSelectedStory(story)}
+                                >
+                                    {/* Image */}
+                                    <div className="relative h-48 overflow-hidden shrink-0">
+                                        <img
+                                            src={story.image}
+                                            alt={story.name}
+                                            className="w-full h-full object-cover"
+                                        />
+                                        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent flex items-end p-4">
+                                            <div>
+                                                <h3 className="text-xl font-bold text-white mb-1">{story.name}</h3>
+                                                <div className="flex items-center gap-2 text-white/80 text-xs">
+                                                    <Calendar size={12} />
+                                                    <span>{story.date}</span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* Content */}
+                                    <div className="p-6 flex-grow flex flex-col">
+                                        <p className="text-slate-600 leading-relaxed mb-4 text-sm line-clamp-3">
+                                            {story.shortDescription}
+                                        </p>
+                                        <div className="mt-auto text-[#1A6B96] font-bold text-sm flex items-center gap-2">
+                                            Read More <ArrowRight size={16} />
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            )}
+                        />
+                    </div>
+
+                    {/* Desktop Grid */}
+                    <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-8">
                         {stories.map((story, index) => (
                             <motion.div
                                 key={story.id}

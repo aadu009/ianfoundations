@@ -39,7 +39,7 @@ const Footer = () => {
                     </div>
                 </div>
 
-                <div className="md:col-span-7 grid sm:grid-cols-2 gap-8 md:gap-10 bg-slate-800/50 p-8 md:p-10 rounded-[30px] md:rounded-[40px] border border-slate-700">
+                <div className="md:col-span-7 grid sm:grid-cols-2 gap-6 md:gap-10 bg-slate-800/50 p-6 md:p-10 rounded-[24px] md:rounded-[40px] border border-slate-700">
                     <div>
                         <h4 className="text-[#FDB913] font-bold mb-6 text-lg uppercase tracking-widest">Our Home</h4>
                         <a
@@ -49,7 +49,7 @@ const Footer = () => {
                             className="flex items-start gap-4 group cursor-pointer"
                         >
                             <MapPin className="text-[#FDB913] mt-1 shrink-0 group-hover:scale-110 transition-transform" />
-                            <address className="not-italic text-slate-300 text-base leading-relaxed group-hover:text-white transition-colors">
+                            <address className="not-italic text-slate-300 text-base leading-relaxed group-hover:text-white transition-colors break-words">
                                 Quila, Kinnigoli Town Panchayat,<br />
                                 Dakshina Kannada Dist.,<br />
                                 Karnataka, 574150
@@ -61,7 +61,7 @@ const Footer = () => {
                         <h4 className="text-[#FDB913] font-bold mb-6 text-lg uppercase tracking-widest">Write To Us</h4>
                         <div className="flex items-center gap-4">
                             <Mail className="text-[#FDB913] shrink-0" />
-                            <span className="text-slate-300 text-base">iancaresfoundation@gmail.com</span>
+                            <span className="text-slate-300 text-base break-all">iancaresfoundation@gmail.com</span>
                         </div>
                         <div className="mt-8">
                             <button className="w-full bg-[#1A6B96] text-white py-4 rounded-2xl font-bold hover:bg-[#155a82] transition-all">

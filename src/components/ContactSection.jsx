@@ -4,32 +4,32 @@ import { MapPin, Phone, Mail } from 'lucide-react';
 
 const ContactSection = () => {
     return (
-        <section className="py-24 px-6 bg-slate-50">
-            <div className="max-w-[1600px] mx-auto px-6 md:px-12">
-                <div className="grid md:grid-cols-2 gap-12 items-start">
+        <section className="py-12 md:py-24 px-4 md:px-6 bg-slate-50">
+            <div className="max-w-[1600px] mx-auto px-0 md:px-12">
+                <div className="grid md:grid-cols-2 gap-8 md:gap-12 items-start">
                     {/* Left Side: Contact Details Card */}
                     <motion.div
                         initial={{ opacity: 0, x: -30 }}
                         whileInView={{ opacity: 1, x: 0 }}
                         transition={{ duration: 0.8 }}
                         viewport={{ once: true }}
-                        className="bg-white/80 backdrop-blur-md p-10 md:p-12 rounded-3xl shadow-2xl shadow-blue-900/5 border border-white/50"
+                        className="bg-white/80 backdrop-blur-md p-6 md:p-12 rounded-3xl shadow-2xl shadow-blue-900/5 border border-white/50"
                     >
-                        <h2 className="text-3xl font-bold text-[#1A6B96] mb-10">Get in Touch</h2>
+                        <h2 className="text-2xl md:text-3xl font-bold text-[#1A6B96] mb-8 md:mb-10">Get in Touch</h2>
 
-                        <div className="space-y-10">
+                        <div className="space-y-8 md:space-y-10">
                             <a
                                 href="https://maps.app.goo.gl/jfwsMhEVGwTU9kcX6"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="flex items-start gap-6 group cursor-pointer"
+                                className="flex items-start gap-4 md:gap-6 group cursor-pointer"
                             >
-                                <div className="w-14 h-14 rounded-2xl bg-[#1A6B96]/10 flex items-center justify-center text-[#1A6B96] group-hover:bg-[#1A6B96] group-hover:text-white transition-all duration-300 shrink-0">
-                                    <MapPin size={28} />
+                                <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-[#1A6B96]/10 flex items-center justify-center text-[#1A6B96] group-hover:bg-[#1A6B96] group-hover:text-white transition-all duration-300 shrink-0">
+                                    <MapPin size={24} className="md:w-7 md:h-7" />
                                 </div>
-                                <div>
-                                    <h4 className="text-slate-500 font-bold text-sm uppercase tracking-widest mb-2">Our Foundation</h4>
-                                    <address className="not-italic text-slate-800 text-lg font-medium leading-relaxed group-hover:text-[#1A6B96] transition-colors">
+                                <div className="min-w-0">
+                                    <h4 className="text-slate-500 font-bold text-xs md:text-sm uppercase tracking-widest mb-1 md:mb-2">Our Foundation</h4>
+                                    <address className="not-italic text-slate-800 text-base md:text-lg font-medium leading-relaxed group-hover:text-[#1A6B96] transition-colors break-words">
                                         Sarva Dharma Sangama Campus<br />
                                         Quila, Kinnigoli, Dakshina Kannada – 574150
                                     </address>
@@ -37,26 +37,26 @@ const ContactSection = () => {
                                 </div>
                             </a>
 
-                            <div className="flex items-start gap-6 group">
-                                <div className="w-14 h-14 rounded-2xl bg-[#FDB913]/10 flex items-center justify-center text-[#FDB913] group-hover:bg-[#FDB913] group-hover:text-white transition-all duration-300 shrink-0">
-                                    <Phone size={28} />
+                            <div className="flex items-start gap-4 md:gap-6 group">
+                                <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-[#FDB913]/10 flex items-center justify-center text-[#FDB913] group-hover:bg-[#FDB913] group-hover:text-white transition-all duration-300 shrink-0">
+                                    <Phone size={24} className="md:w-7 md:h-7" />
                                 </div>
-                                <div>
-                                    <h4 className="text-slate-500 font-bold text-sm uppercase tracking-widest mb-2">Call Us</h4>
-                                    <div className="text-slate-800 text-lg font-medium">
+                                <div className="min-w-0">
+                                    <h4 className="text-slate-500 font-bold text-xs md:text-sm uppercase tracking-widest mb-1 md:mb-2">Call Us</h4>
+                                    <div className="text-slate-800 text-base md:text-lg font-medium break-all">
                                         +91 97402 96297
                                     </div>
                                     <p className="text-slate-400 text-sm mt-1">Available for emergency & enquiries</p>
                                 </div>
                             </div>
 
-                            <div className="flex items-start gap-6 group">
-                                <div className="w-14 h-14 rounded-2xl bg-[#1A6B96]/10 flex items-center justify-center text-[#1A6B96] group-hover:bg-[#1A6B96] group-hover:text-white transition-all duration-300 shrink-0">
-                                    <Mail size={28} />
+                            <div className="flex items-start gap-4 md:gap-6 group">
+                                <div className="w-12 h-12 md:w-14 md:h-14 rounded-2xl bg-[#1A6B96]/10 flex items-center justify-center text-[#1A6B96] group-hover:bg-[#1A6B96] group-hover:text-white transition-all duration-300 shrink-0">
+                                    <Mail size={24} className="md:w-7 md:h-7" />
                                 </div>
-                                <div>
-                                    <h4 className="text-slate-500 font-bold text-sm uppercase tracking-widest mb-2">Email Us</h4>
-                                    <div className="text-slate-800 text-lg font-medium">
+                                <div className="min-w-0">
+                                    <h4 className="text-slate-500 font-bold text-xs md:text-sm uppercase tracking-widest mb-1 md:mb-2">Email Us</h4>
+                                    <div className="text-slate-800 text-base md:text-lg font-medium break-all">
                                         iancaresfoundation@gmail.com
                                     </div>
                                 </div>

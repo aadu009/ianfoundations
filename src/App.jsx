@@ -8,6 +8,7 @@ import ContactPage from './components/ContactPage';
 import Journey from './components/Journey';
 import Gallery from './components/Gallery';
 import Blog from './components/Blog';
+import DonatePage from './components/DonatePage';
 
 const App = () => {
   return (
@@ -21,6 +22,7 @@ const App = () => {
         <Route path="/blog" element={<Blog />} />
         <Route path="/services" element={<ServicesPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/donate" element={<DonatePage />} />
       </Routes>
     </Router>
   );

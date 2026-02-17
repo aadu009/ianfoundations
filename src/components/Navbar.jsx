@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Link, useLocation } from 'react-router-dom';
-import { Phone, Menu, X } from 'lucide-react';
+import { Phone, Menu, X, Heart } from 'lucide-react';
 
 const Navbar = ({ onBookConsult }) => {
     const [isScrolled, setIsScrolled] = useState(false);
@@ -83,6 +83,13 @@ const Navbar = ({ onBookConsult }) => {
                                 </Link>
                             )
                         ))}
+                        <Link
+                            to="/donate"
+                            className="bg-white text-[#1A6B96] border-2 border-[#1A6B96] px-6 py-2.5 rounded-full font-bold shadow-lg hover:bg-[#1A6B96] hover:text-white transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2"
+                        >
+                            <Heart size={18} />
+                            Donate
+                        </Link>
                         <button
                             onClick={handleBookClick}
                             className="bg-[#FDB913] text-white px-6 py-2.5 rounded-full font-bold shadow-lg hover:bg-[#e5a811] transition-all transform hover:scale-105 active:scale-95 flex items-center gap-2"
@@ -129,10 +136,19 @@ const Navbar = ({ onBookConsult }) => {
                                 </Link>
                             )
                         ))}
+                        <Link
+                            to="/donate"
+                            onClick={() => setMobileMenuOpen(false)}
+                            className="bg-white text-[#1A6B96] border-2 border-[#1A6B96] px-10 py-4 rounded-full font-bold text-xl flex items-center gap-2"
+                        >
+                            <Heart size={24} />
+                            Donate
+                        </Link>
                         <button
                             onClick={handleBookClick}
-                            className="bg-[#FDB913] text-white px-10 py-4 rounded-full font-bold text-xl"
+                            className="bg-[#FDB913] text-white px-10 py-4 rounded-full font-bold text-xl flex items-center gap-2"
                         >
+                            <Phone size={24} />
                             Book a Consult
                         </button>
                     </motion.div>

@@ -4,6 +4,7 @@ import { ArrowRight, X, Calendar, User, Tag } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 import { blogs } from '../data/blogs';
+import MobileCarousel from './MobileCarousel';
 
 const Blog = () => {
     const [selectedBlog, setSelectedBlog] = useState(null);
@@ -57,7 +58,50 @@ const Blog = () => {
             {/* Blog Listing Section */}
             <section id="blog" className="py-24 px-6 bg-white/50 backdrop-blur-sm">
                 <div className="max-w-[1600px] mx-auto px-6 md:px-12">
-                    <div className="grid md:grid-cols-2 gap-8">
+                    {/* Mobile Carousel */}
+                    <div className="md:hidden">
+                        <MobileCarousel
+                            items={blogs}
+                            renderItem={(blog) => (
+                                <motion.div
+                                    key={blog.id}
+                                    whileTap={{ scale: 0.95 }}
+                                    className="bg-white/80 backdrop-blur-md rounded-2xl overflow-hidden shadow-xl shadow-slate-200/50 border border-slate-100 cursor-pointer group h-full flex flex-col"
+                                    onClick={() => setSelectedBlog(blog)}
+                                >
+                                    {/* Featured Image */}
+                                    <div className="relative h-48 overflow-hidden shrink-0">
+                                        <img
+                                            src={blog.image}
+                                            alt={blog.title}
+                                            className="w-full h-full object-cover"
+                                        />
+                                        <div className="absolute top-4 left-4">
+                                            <span className="bg-[#FDB913] text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider">
+                                                {blog.category}
+                                            </span>
+                                        </div>
+                                    </div>
+
+                                    {/* Content */}
+                                    <div className="p-6 flex-grow flex flex-col">
+                                        <h3 className="text-xl font-bold text-[#1A6B96] mb-3 line-clamp-2">
+                                            {blog.title}
+                                        </h3>
+                                        <p className="text-slate-600 text-sm leading-relaxed mb-4 line-clamp-3 flex-grow">
+                                            {blog.excerpt}
+                                        </p>
+                                        <div className="text-[#1A6B96] font-bold text-sm flex items-center gap-2">
+                                            Read More <ArrowRight size={16} />
+                                        </div>
+                                    </div>
+                                </motion.div>
+                            )}
+                        />
+                    </div>
+
+                    {/* Desktop Grid */}
+                    <div className="hidden md:grid md:grid-cols-2 gap-8">
                         {blogs.map((blog, index) => (
                             <motion.div
                                 key={blog.id}
