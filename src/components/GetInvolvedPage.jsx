@@ -4,6 +4,8 @@ import { Heart, Hand, Users, Megaphone, Briefcase, ArrowRight } from 'lucide-rea
 import Navbar from './Navbar';
 import Footer from './Footer';
 
+import heroGetInvolved from '../assets/images/hero_get_involved.png';
+
 const GetInvolvedPage = () => {
     const contributions = [
         {
@@ -33,9 +35,20 @@ const GetInvolvedPage = () => {
             <Navbar />
 
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+            <section className="relative pt-32 pb-20 px-6 overflow-hidden min-h-[60vh] flex items-center justify-center">
+                {/* Background Image */}
+                <div
+                    className="absolute inset-0 z-0"
+                    style={{
+                        backgroundImage: `url(${heroGetInvolved})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                    }}
+                />
+                <div className="absolute inset-0 bg-[#E8F6FD]/90 z-0"></div>
+
                 <div className="absolute top-0 right-0 -z-10 w-1/2 h-full opacity-10 blur-3xl bg-[#FDB913]/30 rounded-full translate-x-1/2 -translate-y-1/2"></div>
-                <div className="max-w-[1200px] mx-auto text-center">
+                <div className="max-w-[1200px] mx-auto text-center relative z-10">
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -47,7 +60,7 @@ const GetInvolvedPage = () => {
                         <h1 className="text-4xl md:text-6xl font-bold text-[#1A6B96] mb-8 leading-tight">
                             Be the Change You Want to See
                         </h1>
-                        <p className="text-xl text-slate-600 leading-relaxed max-w-3xl mx-auto mb-12">
+                        <p className="text-xl text-slate-700 font-medium leading-relaxed max-w-3xl mx-auto mb-12">
                             Together, we can build a world free from addiction and despair. Your support can light up a path to recovery for someone in need.
                         </p>
                     </motion.div>

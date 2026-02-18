@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
+import heroLanding from '../assets/images/hero_landing.png';
 
 const LandingPage = () => {
     const services = [
@@ -40,40 +41,82 @@ const LandingPage = () => {
             <Navbar />
 
             {/* Hero Section */}
-            <section className="relative pt-24 md:pt-32 pb-16 md:pb-20 px-6 overflow-hidden">
+            <section className="relative pt-24 md:pt-32 pb-16 md:pb-20 px-6 overflow-hidden min-h-[90vh] flex items-center">
+                {/* Background Image */}
+                <div
+                    className="absolute inset-0 z-0"
+                    style={{
+                        backgroundImage: `url(${heroLanding})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                    }}
+                />
+                {/* Gradient Overlay for Readability */}
+                <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/80 to-white/30 z-0"></div>
+
+
                 <div className="absolute top-0 right-0 -z-10 w-1/2 h-full opacity-10 blur-3xl bg-[#FDB913]/30 rounded-full translate-x-1/2 -translate-y-1/2"></div>
-                <div className="max-w-[1600px] mx-auto px-6 md:px-12 grid md:grid-cols-2 items-center gap-12">
+                <div className="max-w-[1600px] mx-auto px-6 md:px-12 grid md:grid-cols-2 items-center gap-12 relative z-10">
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.8 }}
+                        initial={{ opacity: 0, x: -50 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, ease: "easeOut" }}
                     >
-                        <span className="bg-[#1A6B96]/10 text-[#1A6B96] px-4 py-1.5 rounded-full text-sm font-bold tracking-wider uppercase mb-6 inline-block">
+                        <motion.span
+                            initial={{ opacity: 0, y: 10 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.2, duration: 0.6 }}
+                            className="bg-[#1A6B96]/10 text-[#1A6B96] px-4 py-1.5 rounded-full text-sm font-bold tracking-wider uppercase mb-6 inline-block"
+                        >
                             Dedicated to Recovery
-                        </span>
-                        <h1 className="text-4xl md:text-7xl font-bold text-[#1A6B96] leading-[1.1] mb-8">
+                        </motion.span>
+                        <motion.h1
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.4, duration: 0.8 }}
+                            className="text-4xl md:text-7xl font-bold text-[#1A6B96] leading-[1.1] mb-8"
+                        >
                             Healing Minds <br /> with Heart
-                        </h1>
-                        <p className="text-xl text-slate-600 mb-10 leading-relaxed max-w-lg">
+                        </motion.h1>
+                        <motion.p
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.6, duration: 0.8 }}
+                            className="text-xl text-slate-700 font-medium mb-10 leading-relaxed max-w-lg"
+                        >
                             Since 2017, we have walked beside individuals struggling with alcohol, drugs, and depression to give them a truly deserved 'second chance'.
-                        </p>
-                        <div className="flex flex-wrap gap-4">
-                            <a href="#mission" className="bg-[#1A6B96] text-white px-8 py-4 rounded-full font-bold shadow-xl hover:bg-[#155a82] transition-all flex items-center gap-2">
+                        </motion.p>
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.8, duration: 0.8 }}
+                            className="flex flex-wrap gap-4"
+                        >
+                            <a href="#mission" className="bg-[#1A6B96] text-white px-8 py-4 rounded-full font-bold shadow-xl hover:bg-[#155a82] transition-all flex items-center gap-2 hover:scale-105 active:scale-95">
                                 Our Mission <ArrowRight size={20} />
                             </a>
-                            <a href="tel:+918750075006" className="bg-white text-[#1A6B96] border-2 border-[#1A6B96] px-8 py-4 rounded-full font-bold hover:bg-slate-50 transition-all flex items-center gap-2">
+                            <a href="tel:+918750075006" className="bg-white/80 backdrop-blur-sm text-[#1A6B96] border-2 border-[#1A6B96] px-8 py-4 rounded-full font-bold hover:bg-white transition-all flex items-center gap-2 hover:scale-105 active:scale-95">
                                 <Phone size={20} /> Call Now
                             </a>
-                        </div>
+                        </motion.div>
                     </motion.div>
 
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.9 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 1, delay: 0.2 }}
-                        className="relative"
+                        initial={{ opacity: 0, scale: 0.9, x: 50 }}
+                        animate={{ opacity: 1, scale: 1, x: 0 }}
+                        transition={{ duration: 1, delay: 0.2, ease: "easeOut" }}
+                        className="relative hidden md:block"
                     >
-                        <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
+                        {/* Image removed as background covers it, or keep as accent? 
+                             Design choice: With a full background hero, a side image might be redundant or cluttered. 
+                             However, the user asked for background images. 
+                             I'll keep the side image but make it blend better or float.
+                             Actually, usually 'background images' implies replacing the plain background.
+                             I've added a background image to the SECTION.
+                             I will Keep the side image but maybe style it differently? 
+                             Let's keep the existing layout but with the rich background.
+                          */}
+                        <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-8 border-white/50 backdrop-blur-sm">
                             <img
                                 src="https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=2520&auto=format&fit=crop"
                                 alt="Healing Journey"

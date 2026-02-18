@@ -4,15 +4,28 @@ import { Heart, Sun, Star, Users, CheckCircle2 } from 'lucide-react';
 import Navbar from './Navbar';
 import Footer from './Footer';
 
+import heroAbout from '../assets/images/hero_about.png';
+
 const AboutPage = () => {
     return (
         <div className="min-h-screen font-sans text-slate-800 bg-[#E8F6FD]">
             <Navbar />
 
             {/* Hero / Introduction Section */}
-            <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+            <section className="relative pt-32 pb-20 px-6 overflow-hidden min-h-[80vh] flex items-center">
+                {/* Background Image */}
+                <div
+                    className="absolute inset-0 z-0"
+                    style={{
+                        backgroundImage: `url(${heroAbout})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                    }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/90 to-transparent z-0"></div>
+
                 <div className="absolute top-0 right-0 -z-10 w-1/2 h-full opacity-10 blur-3xl bg-[#FDB913]/30 rounded-full translate-x-1/2 -translate-y-1/2"></div>
-                <div className="max-w-[1600px] mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center">
+                <div className="max-w-[1600px] mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-12 items-center relative z-10">
                     <motion.div
                         initial={{ opacity: 0, x: -30 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -24,7 +37,7 @@ const AboutPage = () => {
                         <h1 className="text-4xl md:text-6xl font-bold text-[#1A6B96] mb-8 leading-tight">
                             Celebrating the Life of <br /> Ian Austin Mascarenhas
                         </h1>
-                        <div className="space-y-6 text-lg text-slate-600 leading-relaxed text-justify">
+                        <div className="space-y-6 text-lg text-slate-700 leading-relaxed text-justify font-medium">
                             <p>
                                 On December 21, 2017, 26-year-old Ian Austin Mascarenhas, working in the Kingdom of Saudi Arabia, came down on a month's vacation to visit his ailing mother Anna (battling ovarian cancer since two years) and to spend Christmas with the family.
                             </p>
@@ -50,7 +63,7 @@ const AboutPage = () => {
                         initial={{ opacity: 0, scale: 0.9 }}
                         animate={{ opacity: 1, scale: 1 }}
                         transition={{ duration: 0.8, delay: 0.2 }}
-                        className="relative"
+                        className="relative hidden md:block"
                     >
                         <div className="relative z-10 rounded-3xl overflow-hidden shadow-2xl border-8 border-white">
                             {/* Placeholder for Ian's photo - using a generic image if specific not available, or keeping a placeholder block */}

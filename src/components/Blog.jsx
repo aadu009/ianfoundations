@@ -5,6 +5,7 @@ import Navbar from './Navbar';
 import Footer from './Footer';
 import { blogs } from '../data/blogs';
 import MobileCarousel from './MobileCarousel';
+import backgroundBlog from '../assets/images/background_blog.png';
 
 const Blog = () => {
     const [selectedBlog, setSelectedBlog] = useState(null);
@@ -14,20 +15,19 @@ const Blog = () => {
             <Navbar />
 
             {/* Hero Section */}
-            <section className="relative pt-32 pb-20 px-6 overflow-hidden">
+            <section className="relative pt-32 pb-20 px-6 overflow-hidden min-h-[50vh] flex items-center justify-center">
                 {/* Background Image */}
                 <div
                     className="absolute inset-0 z-0"
                     style={{
-                        backgroundImage: 'url(https://images.unsplash.com/photo-1499209974431-9dddcece7f88?q=80&w=2000&auto=format&fit=crop)',
+                        backgroundImage: `url(${backgroundBlog})`,
                         backgroundSize: 'cover',
                         backgroundPosition: 'center',
-                        opacity: 0.15
                     }}
                 />
 
                 {/* Gradient Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-b from-[#E8F6FD]/90 via-[#E8F6FD]/95 to-[#E8F6FD] z-0" />
+                <div className="absolute inset-0 bg-gradient-to-b from-[#E8F6FD]/30 via-[#E8F6FD]/80 to-[#E8F6FD] z-0" />
 
                 <div className="max-w-[1600px] mx-auto px-6 md:px-12 relative z-10">
                     <motion.div

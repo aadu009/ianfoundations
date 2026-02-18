@@ -5,6 +5,7 @@ import Footer from './Footer';
 import ContactSection from './ContactSection';
 import SocialSection from './SocialSection';
 import ConsultancyModal from './ConsultancyModal';
+import heroContact from '../assets/images/hero_contact.png';
 
 const ContactPage = () => {
     const [isConsultancyModalOpen, setIsConsultancyModalOpen] = useState(false);
@@ -18,12 +19,21 @@ const ContactPage = () => {
             <Navbar />
 
             {/* Contact Hero */}
-            <section className="relative pt-32 md:pt-48 pb-20 md:pb-32 px-4 md:px-6 overflow-hidden bg-gradient-to-b from-white to-[#E8F6FD]">
+            <section className="relative pt-32 md:pt-48 pb-20 md:pb-32 px-4 md:px-6 overflow-hidden min-h-[60vh] flex items-center justify-center">
+                {/* Background Image */}
+                <div
+                    className="absolute inset-0 z-0"
+                    style={{
+                        backgroundImage: `url(${heroContact})`,
+                        backgroundSize: 'cover',
+                        backgroundPosition: 'center',
+                    }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-b from-white/90 via-[#E8F6FD]/80 to-[#E8F6FD] z-0"></div>
+
+
                 <div className="absolute top-0 right-0 -z-10 w-1/2 h-full opacity-10 blur-3xl bg-[#FDB913]/30 rounded-full translate-x-1/2 -translate-y-1/2"></div>
                 <div className="absolute bottom-0 left-0 -z-10 w-1/2 h-full opacity-10 blur-3xl bg-[#1A6B96]/20 rounded-full -translate-x-1/2 translate-y-1/2"></div>
-
-
-
 
                 <div className="max-w-[1600px] mx-auto px-4 md:px-12 text-center relative z-10">
                     <motion.div
@@ -37,7 +47,7 @@ const ContactPage = () => {
                         <h1 className="text-3xl md:text-7xl font-bold text-[#1A6B96] leading-tight mb-6 md:mb-8">
                             Contact Us
                         </h1>
-                        <p className="text-lg md:text-2xl text-slate-600 max-w-3xl mx-auto leading-relaxed mb-8 md:mb-10">
+                        <p className="text-lg md:text-2xl text-slate-700 font-medium max-w-3xl mx-auto leading-relaxed mb-8 md:mb-10">
                             We are here to guide you toward healing and hope. Reach out today for a second chance at life.
                         </p>
                         <button
